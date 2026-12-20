@@ -1,0 +1,37 @@
+namespace fs_acl;
+import std;
+import .internal.core;
+
+struct AclTable {
+    count: i64 = 0,
+    // principal 0 = everyone wildcard, >0 = specific uid/gid
+    principals: i64[32]  = [0; 32],
+    masks:      i64[32]  = [0; 32],
+    denies:     bool[32] = [false; 32],
+}
+
+fn acl_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid principal or permission mask"; }
+    return "acl table full";
+}
+
+fn add_entry(acl: AclTable&, principal: i64, mask: i64, is_deny: bool) -> i64 {
+    if principal < 0 || mask < 0 || mask > 7 { return 1; }
+    if acl.count >= 32 { return 2; }
+    acl.principals[acl.count] = principal;
+    acl.masks[acl.count] = mask;
+    acl.denies[acl.count] = is_deny;
+    acl.count += 1;
+    return 0;
+}
+
+fn read_acl(acl: AclTable&, principal: i64, effective_mask: i64&) -> i64 {
+    effective_mask = 0;
+    if principal < 0 { return 1; }
+    var allow_bits: i64 = 0;
+    var deny_bits:  i64 = 0;
+    core::collect_bits(acl.principals, acl.masks, acl.denies, acl.count, principal, allow_bits, deny_bits);
+    effective_mask = allow_bits & (~deny_bits) & 7;
+    return 0;
+}

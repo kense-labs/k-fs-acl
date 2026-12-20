@@ -1,0 +1,8 @@
+{
+  "scope": "访问控制列表(ACL)求值器，支持 Allow/Deny 规则与 RWX 位掩码(0..7)，严格贯彻显式 Deny 优先于 Allow。",
+  "domain": "枚举主体的 Allow 掩码 0..7 与 Deny 掩码 0..7 组合，校验有效权限等于 allow & (~deny) & 7 且非法主体被拒。",
+  "mutant": [
+    "effective_mask = allow_bits & (~deny_bits) & 7;",
+    "effective_mask = (allow_bits | deny_bits) & 7;"
+  ]
+}

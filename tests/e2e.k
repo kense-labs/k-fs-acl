@@ -19,5 +19,13 @@ fn main() {
     // 03: empty ACL grants 0
     var empty = fs_acl::AclTable { .. };
     assert(fs_acl::read_acl(empty, 1, eff) == 0 && eff == 0);
+
+    // 04: ACL table full diagnostic
+    for i in 32 {
+        assert(fs_acl::add_entry(empty, i + 1, 4, false) == 0);
+    }
+    let rc_full = fs_acl::add_entry(empty, 99, 4, false);
+    assert(rc_full == 2 && fs_acl::acl_diagnostic(rc_full) == "acl table full");
+    assert(fs_acl::acl_diagnostic(0) == "ok");
     print("E2E OK");
 }

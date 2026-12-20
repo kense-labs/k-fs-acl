@@ -1,6 +1,6 @@
 # k-fs-acl
 
-K0115 · 文件权限列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0115 · 文件权限列表 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 访问控制列表(ACL)求值器，支持 Allow/Deny 规则与 RWX 位掩码(0..7)，严格贯彻显式 Deny 优先于 Allow。
 
@@ -11,7 +11,7 @@ K0115 · 文件权限列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_acl;`：
 
 ```sh
-k add kense-labs/k-fs-acl --version "^0.1.0"
+k add kense-labs/k-fs-acl --version "^0.1.1"
 k lock
 k audit
 ```

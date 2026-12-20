@@ -1,6 +1,6 @@
 namespace fs_acl;
 import std;
-import .internal.core;
+import .internal.fs_acl_core;
 
 struct AclTable {
     count: i64 = 0,
@@ -31,7 +31,7 @@ fn read_acl(acl: AclTable&, principal: i64, effective_mask: i64&) -> i64 {
     if principal < 0 { return 1; }
     var allow_bits: i64 = 0;
     var deny_bits:  i64 = 0;
-    core::collect_bits(acl.principals, acl.masks, acl.denies, acl.count, principal, allow_bits, deny_bits);
+    fs_acl_core::collect_bits(acl.principals, acl.masks, acl.denies, acl.count, principal, allow_bits, deny_bits);
     effective_mask = allow_bits & (~deny_bits) & 7;
     return 0;
 }

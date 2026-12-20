@@ -1,4 +1,4 @@
-namespace core;
+namespace fs_acl_core;
 import std;
 
 fn collect_bits(principals: i64[32], masks: i64[32], denies: bool[32], n: i64, target: i64, allow_out: i64&, deny_out: i64&) {

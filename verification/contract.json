@@ -4,5 +4,12 @@
   "mutant": [
     "effective_mask = allow_bits & (~deny_bits) & 7;",
     "effective_mask = (allow_bits | deny_bits) & 7;"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 37,
+    "prefix": 36,
+    "previousFull": 36,
+    "previousSource": "69414ddf886aa59aef35979495b6a11c4a4eb980",
+    "preservedRowsSha256": "63a76b2130a90aaf15f06e33ea09e1066065d48284199e22ec1ad2694010500f"
+  }
 }
